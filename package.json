@@ -1,0 +1,1 @@
+{"name":"turkce-markdown","version":"1.1.0","private":true,"scripts":{"test":"node --test converter.test.cjs layout.test.cjs"}}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Markdown Türkçe Onarım</title><link rel="stylesheet" href="style.css"><script src="converter.js" defer></script><script src="layout.js" defer></script><script src="app.js" defer></script></head>
+<body><main>
+<header><span class="badge">YEREL • GİZLİ • UTF-8</span><h1>Türkçe, olduğu gibi.</h1><p>Markdown dosyanızdaki bozuk Türkçe karakterleri düzeltin. TÃ¼rkÃ§e → Türkçe, M³hendisli­i → Mühendisliği.</p></header>
+<section class="panel">
+<label class="upload" for="file"><strong>Bozuk Markdown dosyasını seçin</strong><span>MD veya MARKDOWN · En fazla 10 MB</span><input id="file" type="file" accept=".md,.markdown"></label>
+<div class="options">
+<label>Kaynak kodlama<select id="encoding"><option value="auto">Otomatik algıla</option><option value="utf-8">UTF-8</option><option value="windows-1254">Windows-1254 / ISO-8859-9</option><option value="utf-16le">UTF-16 LE</option><option value="utf-16be">UTF-16 BE</option></select></label>
+<label class="check"><input type="checkbox" id="repair" checked> Karakter onarımını uygula</label><label class="check"><input type="checkbox" id="bom"> UTF-8 BOM ekle</label>
+<label>Onarım türü<select id="mode"><option value="auto">Otomatik</option><option value="encoding">Kodlama bozulması (Ã¼ → ü)</option><option value="glyph">Belge karakter eşlemesi (³ → ü, ■ → ş)</option></select></label>
+</div>
+<p class="note">Belge eşlemesi örnek gereksinim dosyasına göre hazırlanmıştır. Gerçek matematik sembollerini de değiştirebilir; sonucu kontrol edin.</p>
+<div class="options">
+<label class="check"><input id="words" type="checkbox" checked> Birleşmiş kelimeleri ayır</label>
+<label class="check"><input id="tables" type="checkbox" checked> Tablo sütunlarını düzenle</label>
+<label class="check"><input id="flatten" type="checkbox"> Tablo olarak algılanan paragrafları metne çevir (tüm tablolar)</label>
+</div>
+<details><summary>Kelime sözlüğünü genişlet</summary><p class="note">Terimleri boşlukla ayırarak yazın. Ayrılması gereken ifadenin doğru kelimelerini ekleyin. Bitişik kalması gereken terimi tek kelime olarak ekleyin.</p><label for="glossary">Ek kelimeler</label><textarea id="glossary" placeholder="rezervasyonun gerçekleşmesi onaylanmalıdır"></textarea></details>
+<p id="status" role="status" aria-live="polite">Dosya seçin veya aşağıya metin yapıştırın.</p>
+<label for="source">Orijinal Markdown</label><textarea id="source" placeholder="Bozuk metni buraya yapıştırabilirsiniz…" spellcheck="false"></textarea>
+<div class="row"><h2>Düzeltilmiş Markdown</h2><button id="download" disabled>Düzeltilmiş dosyayı indir ↓</button></div>
+<label class="sr-only" for="output">Onarılmış Markdown önizlemesi (düzenlenebilir)</label><textarea id="output" placeholder="Onarılan Markdown burada görünecek. Sonucu elle de düzenleyebilirsiniz."></textarea>
+<p id="summary" role="status" class="note"></p><ul id="warnings" class="note"></ul><details><summary>Kelime değişiklikleri (ilk 100)</summary><ul id="changes" class="note"></ul></details>
+<p class="note">Kelime ayrımı sözlüğe dayanır; her bozulma kesin çözülemez. Tamamen boş sütunlar kaldırılır, eksik hücreler tamamlanır. Farklı tablolara dağılmış satırlar anlam tahminiyle birleştirilmez. Kod blokları kelime ve tablo düzenlemesinden korunur. Kaynak veya seçenekleri değiştirmeniz, sonuçta yaptığınız elle düzenlemeleri yeniden hesaplar. Orijinal dosyanız değişmez.</p>
+</section><footer>Dosyalar sunucuya gönderilmez. Tamamen tarayıcınızda çalışır.<br>“?” veya “�” olarak kaydedilmiş kayıp karakterler otomatik kurtarılamaz.</footer>
+</main></body></html>
